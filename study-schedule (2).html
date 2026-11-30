@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدول سارة الأسبوعي ✨</title>
+  <style>
+    :root {
+      --bg-base: #fff5f9;
+      --bg-dot: #f7cce0;
+      --blob-1: #ffd1e6;
+      --blob-2: #ffe0ef;
+      --blob-3: #ffc4df;
+
+      --surface: #ffffff;
+      --surface-soft: #fff9fc;
+      --surface-tint: #ffeff6;
+
+      --border-soft: #f7d2e3;
+      --border-strong: #efa6c8;
+
+      --primary: #e05297;
+      --primary-deep: #be3678;
+      --primary-soft: #ffe2f0;
+      --primary-glow: rgba(224, 82, 151, 0.2);
+
+      --ink-main: #472138;
+      --ink-muted: #8c5e7a;
+
+      --shadow-card: 0 10px 28px -8px rgba(214, 92, 148, 0.15), 0 2px 8px rgba(214, 92, 148, 0.06);
+      --shadow-hover: 0 16px 34px -8px rgba(214, 92, 148, 0.23), 0 4px 12px rgba(214, 92, 148, 0.09);
+
+      /* Subject Soft Pink Shades */
+      --sub-math-bg: #ffe4f0;
+      --sub-math-border: #f8b7d5;
+      --sub-math-ink: #c22e72;
+
+      --sub-science-bg: #ffebf4;
+      --sub-science-border: #f6c2db;
+      --sub-science-ink: #b83776;
+
+      --sub-history-bg: #ffe9f0;
+      --sub-history-border: #f7bfd2;
+      --sub-history-ink: #c43967;
+
+      --sub-arabic-bg: #fdeaf6;
+      --sub-arabic-border: #f2bfe0;
+      --sub-arabic-ink: #a8327d;
+
+      --sub-english-bg: #fff0f7;
+      --sub-english-border: #f6c6df;
+      --sub-english-ink: #cc3d84;
+
+      --radius-xl: 28px;
+      --radius-md: 18px;
+      --radius-pill: 999px;
+      --font-main: "Cairo", "Tajawal", "Geeza Pro", "Segoe UI", "Tahoma", "Arial", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--bg-dot) 1.35px, transparent 1.35px);
+      background-size: 24px 24px;
+      color: var(--ink-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding: 32px 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Soft Pink Ambient Background */
+    .bg-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(68px);
+      opacity: 0.65;
+    }
+
+    .blob-1 {
+      width: 380px;
+      height: 380px;
+      background: var(--blob-1);
+      top: -110px;
+      right: -80px;
+    }
+
+    .blob-2 {
+      width: 340px;
+      height: 340px;
+      background: var(--blob-2);
+      bottom: -90px;
+      left: -80px;
+    }
+
+    .blob-3 {
+      width: 260px;
+      height: 260px;
+      background: var(--blob-3);
+      top: 42%;
+      left: 12%;
+      opacity: 0.45;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header-card {
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .header-ribbon {
+      height: 12px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--primary-soft),
+        var(--primary-soft) 14px,
+        var(--surface-tint) 14px,
+        var(--surface-tint) 28px
+      );
+      border-bottom: 1.5px dashed var(--border-strong);
+    }
+
+    .header-inner {
+      padding: 20px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .bow-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, var(--primary-soft), var(--surface-tint));
+      border: 2px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px var(--primary-glow);
+      animation: gentleFloat 4.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+
+    .title-group h1 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* View Toggle */
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface-tint);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--primary-deep);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--primary-deep);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Cards View (3x2 Grid) */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .days-grid.hidden {
+      display: none;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .day-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .day-card.is-today {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-glow), var(--shadow-hover);
+    }
+
+    .day-header {
+      padding: 16px 20px 14px;
+      background: linear-gradient(180deg, var(--surface-tint) 0%, var(--surface) 100%);
+      border-bottom: 1.5px dashed var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-flower {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .day-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .today-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .day-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .day-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .lesson-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      transition: transform 0.2s ease;
+    }
+
+    .lesson-card:hover {
+      transform: translateX(-2px);
+    }
+
+    /* Subject Pink Palette */
+    .subj-math {
+      background: var(--sub-math-bg);
+      border-color: var(--sub-math-border);
+      color: var(--sub-math-ink);
+    }
+    .subj-science {
+      background: var(--sub-science-bg);
+      border-color: var(--sub-science-border);
+      color: var(--sub-science-ink);
+    }
+    .subj-history {
+      background: var(--sub-history-bg);
+      border-color: var(--sub-history-border);
+      color: var(--sub-history-ink);
+    }
+    .subj-arabic {
+      background: var(--sub-arabic-bg);
+      border-color: var(--sub-arabic-border);
+      color: var(--sub-arabic-ink);
+    }
+    .subj-english {
+      background: var(--sub-english-bg);
+      border-color: var(--sub-english-border);
+      color: var(--sub-english-ink);
+    }
+
+    .lesson-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(214, 92, 148, 0.08);
+    }
+
+    .lesson-info {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lesson-subject {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink-main);
+    }
+
+    .lesson-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: inherit;
+      white-space: nowrap;
+    }
+
+    /* Table View */
+    .table-view-wrap {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .table-view-wrap.active {
+      display: block;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    .timetable {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+    }
+
+    .timetable th {
+      background: var(--surface-tint);
+      color: var(--ink-main);
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 16px 14px;
+      border-bottom: 2px solid var(--border-soft);
+      border-left: 1px dashed var(--border-soft);
+      text-align: center;
+    }
+
+    .timetable th:first-child {
+      text-align: right;
+      padding-right: 24px;
+      width: 155px;
+    }
+
+    .timetable th:last-child,
+    .timetable td:last-child {
+      border-left: none;
+    }
+
+    .timetable td {
+      padding: 16px 12px;
+      border-bottom: 1.5px dashed var(--border-soft);
+      border-left: 1.5px dashed var(--border-soft);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .timetable tr:last-child td {
+      border-bottom: none;
+    }
+
+    .timetable tr.is-today-row td {
+      background: var(--surface-soft);
+    }
+
+    .timetable td.day-col {
+      text-align: right;
+      padding-right: 24px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink-main);
+      white-space: nowrap;
+    }
+
+    .table-cell-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .table-empty-dot {
+      color: var(--border-strong);
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 940px) {
+      .days-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      body {
+        padding: 16px 12px 32px;
+        align-items: flex-start;
+      }
+      .days-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-inner {
+        padding: 16px 18px;
+      }
+    }
+
+    /* Print */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block;
+      }
+      .bg-decor,
+      .header-controls {
+        display: none !important;
+      }
+      .header-card,
+      .day-card,
+      .table-view-wrap {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .days-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="wrapper">
+    <!-- Header -->
+    <header class="header-card">
+      <div class="header-ribbon"></div>
+      <div class="header-inner">
+        <div class="title-group">
+          <div class="bow-badge" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 64 64" fill="none">
+              <path d="M32 30C24 20 11 16 8 24C5 31 15 39 28 34" fill="#ff9ec7" stroke="#d94688" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M32 30C40 20 53 16 56 24C59 31 49 39 36 34" fill="#ff9ec7" stroke="#d94688" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M28 35C22 43 17 50 15 56C19 55 24 53 28 48L31 36" fill="#ffc2dc" stroke="#d94688" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M36 35C42 43 47 50 49 56C45 55 40 53 36 48L33 36" fill="#ffc2dc" stroke="#d94688" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="27" y="26" width="10" height="11" rx="5" fill="#ff73b1" stroke="#d94688" stroke-width="2.5"/>
+              <path d="M51 11L52.4 14.2L55.6 15.6L52.4 17L51 20.2L49.6 17L46.4 15.6L49.6 14.2L51 11Z" fill="#f79bc4"/>
+            </svg>
+          </div>
+          <h1>
+            جدول سارة الأسبوعي
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L14.2 8.2L20.5 10.5L14.2 12.8L12 19L9.8 12.8L3.5 10.5L9.8 8.2L12 2Z" fill="#f27bb2"/>
+              <circle cx="19.5" cy="5.5" r="1.8" fill="#ffa3cd"/>
+            </svg>
+          </h1>
+        </div>
+
+        <div class="header-controls">
+          <div class="view-toggle" role="group" aria-label="طريقة العرض">
+            <button type="button" class="view-btn active" data-view="cards">بطاقات</button>
+            <button type="button" class="view-btn" data-view="table">جدول</button>
+          </div>
+
+          <button type="button" class="print-btn" id="printBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9V3H18V9"/>
+              <rect x="4" y="9" width="16" height="8" rx="2"/>
+              <path d="M7 14H17V21H7V14Z"/>
+            </svg>
+            طباعة
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cards View -->
+    <section class="days-grid" id="daysGrid" aria-label="الجدول الأسبوعي"></section>
+
+    <!-- Table View -->
+    <section class="table-view-wrap" id="tableViewWrap" aria-label="الجدول الأسبوعي">
+      <div class="table-scroll">
+        <table class="timetable" id="timetable"></table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const SCHEDULE = [
+        {
+          name: "السبت",
+          jsDay: 6,
+          lessons: [
+            { subject: "رياضة", time: "7:00", type: "math" }
+          ]
+        },
+        {
+          name: "الأحد",
+          jsDay: 0,
+          lessons: [
+            { subject: "علوم", time: "4:30", type: "science" },
+            { subject: "تاريخ", time: "6:00", type: "history" }
+          ]
+        },
+        {
+          name: "الاثنين",
+          jsDay: 1,
+          lessons: [
+            { subject: "عربي", time: "2:00", type: "arabic" },
+            { subject: "إنجليزي", time: "4:00", type: "english" }
+          ]
+        },
+        {
+          name: "الثلاثاء",
+          jsDay: 2,
+          lessons: [
+            { subject: "رياضة", time: "7:00", type: "math" }
+          ]
+        },
+        {
+          name: "الأربعاء",
+          jsDay: 3,
+          lessons: [
+            { subject: "علوم", time: "4:30", type: "science" },
+            { subject: "تاريخ", time: "6:00", type: "history" }
+          ]
+        },
+        {
+          name: "الخميس",
+          jsDay: 4,
+          lessons: [
+            { subject: "عربي", time: "2:00", type: "arabic" },
+            { subject: "إنجليزي", time: "4:00", type: "english" }
+          ]
+        }
+      ];
+
+      const TIME_SLOTS = ["2:00", "4:00", "4:30", "6:00", "7:00"];
+
+      const ICONS = {
+        math: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7H16M8 12H10M14 12H16M8 16H10M14 15V17M13 16H17"/></svg>`,
+        science: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H15M10 3V9L5.2 17.5C4.5 18.8 5.4 20.5 7 20.5H17C18.6 20.5 19.5 18.8 18.8 17.5L14 9V3"/><path d="M7.5 15H16.5"/><circle cx="11" cy="17.6" r="0.8" fill="currentColor"/><circle cx="14.2" cy="17.2" r="0.8" fill="currentColor"/></svg>`,
+        history: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3H18M6 21H18"/><path d="M7 3V6.5C7 9 9.2 10.7 12 12C14.8 10.7 17 9 17 6.5V3"/><path d="M7 21V17.5C7 15 9.2 13.3 12 12C14.8 13.3 17 15 17 17.5V21"/></svg>`,
+        arabic: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C14.5 4.2 10.5 7.5 8 12.5L4 20L11.5 16C16.5 13.5 19.8 9.5 20 4Z"/><path d="M4 20L12.5 11.5"/></svg>`,
+        english: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.4 4.9 3.5 6 3.5H19V18.5H6C4.9 18.5 4 19.4 4 20.5V5.5Z"/><path d="M4 20.5H19"/><path d="M9.5 13.5L12 7.5L14.5 13.5M10.3 11.7H13.7"/></svg>`
+      };
+
+      const CLOCK_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12L15 13.8"/></svg>`;
+
+      const FLOWER_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="6.5" r="3.4" fill="#ff9ec7" opacity="0.9"/>
+        <circle cx="17.2" cy="10.2" r="3.4" fill="#ffb3d5" opacity="0.85"/>
+        <circle cx="15.2" cy="16.2" r="3.4" fill="#ff9ec7" opacity="0.9"/>
+        <circle cx="8.8" cy="16.2" r="3.4" fill="#ffb3d5" opacity="0.85"/>
+        <circle cx="6.8" cy="10.2" r="3.4" fill="#ff9ec7" opacity="0.9"/>
+        <circle cx="12" cy="11.8" r="2.6" fill="#ffd970"/>
+      </svg>`;
+
+      const todayJs = new Date().getDay();
+
+      // Render Cards
+      document.getElementById("daysGrid").innerHTML = SCHEDULE.map(day => {
+        const isToday = day.jsDay === todayJs;
+        const countText = day.lessons.length === 1 ? "حصة واحدة" : "حصتان";
+        const lessonsHtml = day.lessons.map(l => `
+          <div class="lesson-card subj-${l.type}">
+            <div class="lesson-icon">${ICONS[l.type]}</div>
+            <div class="lesson-info">
+              <div class="lesson-subject">${l.subject}</div>
+              <div class="lesson-time">${CLOCK_SVG}<span>الساعة ${l.time}</span></div>
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <article class="day-card ${isToday ? "is-today" : ""}">
+            <div class="day-header">
+              <div class="day-name-wrap">
+                <div class="day-flower">${FLOWER_SVG}</div>
+                <div class="day-name">
+                  ${day.name}
+                  ${isToday ? '<span class="today-tag">اليوم</span>' : ""}
+                </div>
+              </div>
+              <span class="day-count">${countText}</span>
+            </div>
+            <div class="day-body">${lessonsHtml}</div>
+          </article>
+        `;
+      }).join("");
+
+      // Render Table
+      const head = `<thead><tr><th>اليوم / الساعة</th>${TIME_SLOTS.map(t => `<th>الساعة ${t}</th>`).join("")}</tr></thead>`;
+      const body = `<tbody>${SCHEDULE.map(day => {
+        const isToday = day.jsDay === todayJs;
+        const cells = TIME_SLOTS.map(slot => {
+          const found = day.lessons.find(l => l.time === slot);
+          if (!found) return `<td><span class="table-empty-dot">•</span></td>`;
+          return `<td><span class="table-cell-pill subj-${found.type}">${found.subject}</span></td>`;
+        }).join("");
+        return `<tr class="${isToday ? "is-today-row" : ""}"><td class="day-col">${day.name}</td>${cells}</tr>`;
+      }).join("")}</tbody>`;
+      document.getElementById("timetable").innerHTML = head + body;
+
+      // View toggle
+      document.querySelectorAll(".view-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const view = btn.dataset.view;
+          document.querySelectorAll(".view-btn").forEach(b => b.classList.toggle("active", b === btn));
+          document.getElementById("daysGrid").classList.toggle("hidden", view !== "cards");
+          document.getElementById("tableViewWrap").classList.toggle("active", view === "table");
+        });
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+    })();
+  </script>
+</body>
+</html>
